@@ -21,7 +21,7 @@ button[aria-pressed=true]{background:#f3f5f5;color:#15191b}
 button:focus-visible,canvas:focus-visible{outline:2px solid #ff5a4a;outline-offset:2px}
 .sw{padding:0;display:grid;place-items:center}.sw[aria-pressed=true]{background:none}
 .sw i{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px #ffffff55}.sw[aria-pressed=true] i{box-shadow:0 0 0 3px #15191b,0 0 0 5px #fff}
-@media(max-width:480px){.set{justify-content:center}#views,#open,#seats{width:100%;justify-content:space-between}#views button,#open button,#seats button{padding:0 6px;font-size:14px}#seats button{flex:1}#views button{padding:0 2px;min-width:40px}#bar{row-gap:4px}}
+@media(max-width:720px){#bar{row-gap:4px;padding-left:0;padding-right:0}#views,#open,#seats{width:100%;padding:0 16px;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:safe center}.set::-webkit-scrollbar{display:none}.set button{flex:none}.set.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),#0003);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),#0003)}#colors{gap:10px}}
 </style>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 </head><body>
@@ -38,7 +38,7 @@ msg.textContent='3D 모델을 불러오는 중';
 try{
 const T=await import('three');
 const {OrbitControls}=await import('./OrbitControls.js');
-const data=(await import('./car-data.js')).default;
+const data=(await import('./car-data.js?v=31')).default;
 const canvas=document.getElementById('c'),stage=document.getElementById('stage');
 const R=new T.WebGLRenderer({canvas,antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.76;
@@ -58,7 +58,7 @@ const mats={
  tub:P({color:0x6f7578,roughness:.75,envMapIntensity:.7,side:T.DoubleSide}),pack:P({color:0x1f8f74,roughness:.5,metalness:.1}),packr:P({color:0xb4bcbf,roughness:.4,metalness:.5}),
  sky:P({color:0x07090a,roughness:.04,transparent:true,opacity:.62,envMapIntensity:.22,specularIntensity:.5,depthWrite:false,side:T.DoubleSide}),
  tint:P({color:0x050607,roughness:.05,transparent:true,opacity:.80,depthWrite:false,side:T.DoubleSide}),gloss:P({color:0x050607,roughness:.30,clearcoat:.22,clearcoatRoughness:.12}),
- cloth:P({color:0xb9b6ae,roughness:.95,envMapIntensity:.55,side:T.DoubleSide}),card:P({color:0x5d6063,roughness:.8,envMapIntensity:.6,side:T.DoubleSide}),carpet:P({color:0x26282a,roughness:1,envMapIntensity:.6}),dash:P({color:0x222527,roughness:.65,envMapIntensity:.7}),seat:P({color:0x8d8a83,roughness:.8,envMapIntensity:.6}),seat2:P({color:0xc4c0b6,roughness:.85,envMapIntensity:.6}),screen:P({color:0x040506,roughness:.1}),ui:P({color:0x0c1a22,emissive:0x2c6f8f,emissiveIntensity:.22,roughness:.25}),alu:P({color:0xc4c9cb,roughness:.35,metalness:.7}),
+ cloth:P({color:0xb9b6ae,roughness:.95,envMapIntensity:.55,side:T.DoubleSide}),soft:P({color:0x9c9488,roughness:.9,envMapIntensity:.55,side:T.DoubleSide}),wood:P({color:0x7d6248,roughness:.55,envMapIntensity:.6}),card:P({color:0x5d6063,roughness:.8,envMapIntensity:.6,side:T.DoubleSide}),carpet:P({color:0x26282a,roughness:1,envMapIntensity:.6}),dash:P({color:0x222527,roughness:.65,envMapIntensity:.7}),seat:P({color:0x857a6b,roughness:.46,envMapIntensity:.95,clearcoat:.18,clearcoatRoughness:.5}),seat2:P({color:0xb5a894,roughness:.44,envMapIntensity:.95,clearcoat:.18,clearcoatRoughness:.5}),seam:P({color:0x54493c,roughness:.8,envMapIntensity:.5,side:T.DoubleSide}),stitch:P({color:0xe9e0d0,roughness:.8,side:T.DoubleSide}),screen:P({color:0x040506,roughness:.1}),ui:P({color:0x0c1a22,emissive:0x2c6f8f,emissiveIntensity:.22,roughness:.25}),alu:P({color:0xc4c9cb,roughness:.35,metalness:.7}),
  cover:P({color:0xdfe8ec,roughness:.02,transparent:true,opacity:.07,depthWrite:false}),house:P({color:0x15181a,roughness:.42,metalness:.55,side:T.DoubleSide}),fin:P({color:0x2a2e31,roughness:.35,metalness:.7}),chromed:P({color:0x8c9599,roughness:.16,metalness:1,side:T.DoubleSide}),guide:P({color:0xc9d6dc,emissive:0xdcecf8,emissiveIntensity:.28,roughness:.2}),dome:P({color:0xeaf3f8,roughness:0,transparent:true,opacity:.22,depthWrite:false}),amber:P({color:0x7a3a08,roughness:.2,clearcoat:1}),amber2:P({color:0xc56a1c,roughness:.2,clearcoat:1}),
  lens:P({color:0x050607,roughness:.12,clearcoat:1,clearcoatRoughness:.02}),
  trim:P({side:T.DoubleSide,color:0x0d0f10,roughness:.45}),liner:P({side:T.DoubleSide,color:0x050606,roughness:.95,envMapIntensity:.25}),gap:P({color:0x0a0b0c,roughness:.9,envMapIntensity:.25}),
@@ -67,6 +67,11 @@ const mats={
  red:P({color:0xb50d0a,emissive:0xff0402,emissiveIntensity:.75,roughness:.25,clearcoat:1}),redd:P({color:0x3c0605,roughness:.2,clearcoat:1}),
  plate:P({color:0xf2f3f0,roughness:.5}),mirror:P({color:0xc6d0d4,roughness:.03,metalness:1}),
  tire:P({color:0x1d1e1f,roughness:.82,envMapIntensity:.7}),alloy:P({color:0xdadddf,roughness:.30,metalness:.35}),rimd:P({color:0x15181a,roughness:.38,metalness:.5}),disc:P({color:0x84898b,roughness:.35,metalness:1}),caliper:P({color:0x2c3033,roughness:.5,metalness:.4})};
+// Leather: fine grain and soft creases, faded out with distance so it never shimmers
+const grain=m=>{m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vLp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLp=position;');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLp;float lh(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}float ln(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(lh(i),lh(i+vec3(1,0,0)),f.x),mix(lh(i+vec3(0,1,0)),lh(i+vec3(1,1,0)),f.x),f.y),mix(mix(lh(i+vec3(0,0,1)),lh(i+vec3(1,0,1)),f.x),mix(lh(i+vec3(0,1,1)),lh(i+vec3(1,1,1)),f.x),f.y),f.z);}')
+ .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{vec3 q=vLp+7.;float d=length(vViewPosition),a=.075*(1.-smoothstep(.35,1.1,d)),b=.035*(1.-smoothstep(1.,3.,d));vec3 g=vec3(ln(q*620.),ln(q*620.+19.),ln(q*620.+47.))-.5,w=vec3(ln(q*30.),ln(q*30.+19.),ln(q*30.+47.))-.5;normal=normalize(normal+g*a+w*b);}')}};
+grain(mats.seat);grain(mats.seat2);
 const shine=P({envMap:scene.environment,envMapIntensity:.035,color:0,roughness:.03,ior:1.6,transparent:true,blending:T.AdditiveBlending,depthWrite:false});
 const lit=['white','marker','beam','red','guide'].map(k=>[mats[k],mats[k].emissiveIntensity]);
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
@@ -75,8 +80,8 @@ const geo=data.map(d=>{const g=new T.BufferGeometry(),p=new Int16Array(bytes(d.p
  if(d.c){const c=new Uint8Array(bytes(d.c)),a=new Float32Array(c.length*3);c.forEach((v,i)=>a.fill((v/255)**1.5,i*3,i*3+3));g.setAttribute('color',new T.BufferAttribute(a,3))}
  g.setIndex(new T.BufferAttribute(d.w===4?new Uint32Array(bytes(d.i)):new Uint16Array(bytes(d.i)),1));return{g,mat:d.mat,mode:d.mode}});
 // Moving parts. Each entry: where the hinge is, and how the part moves when open runs from 0 to 1
-const ease=u=>u*u*(3-2*u),mix=(a,b,u)=>a+(b-a)*u,ROWS={r2:{x:1.98,y:.665,d:.49,z:[.435,-.435]},r3:{x:2.66,y:.75,d:.40,z:[.270,-.270]}},HINGE={fd:[.49,.9,.90],gate:[3.50,1.625,0],hood:[-.10,1.035,0]},parts=[];
-const foldSeat=({S,c,b,h,p,m},u)=>{const a=ease(Math.min(1,u/.62)),e=ease(Math.max(0,(u-.34)/.66)),y=mix(S.y,.463,e);c.position.y=y;c.rotation.z=mix(-.10,0,a);b.position.set(S.d/2+.02,y+mix(.04,.139,a),0);b.rotation.z=mix(-.30,Math.PI/2,a);h.position.y=-.095*a;m.rotation.z=mix(.30,-Math.PI/2,a);p.position.y=.38;p.scale.y=Math.max(.001,y-.05-.38)};
+const ease=u=>u*u*(3-2*u),mix=(a,b,u)=>a+(b-a)*u,ROWS={r2:{x:1.86,y:.665,d:.49,z:[.435,-.435]},r3:{flap:1,x:2.74,y:.75,d:.40,z:[.270,-.270]}},HINGE={fd:[.49,.9,.90],gate:[3.50,1.625,0],hood:[-.10,1.035,0]},parts=[];
+const foldSeat=({S,c,b,h,p,m},u)=>{const a=ease(Math.min(1,u/.62)),e=ease(Math.max(0,(u-.34)/.66)),y=mix(S.y,.463,e);c.position.y=y;c.rotation.z=mix(-.10,0,a);b.position.set(S.d/2+.02,y+mix(.04,.139,a),0);b.rotation.z=mix(-.30,Math.PI/2,a);h.position.y=-.095*a;m.rotation.z=S.flap?mix(Math.PI,0,ease(Math.max(0,(u-.45)/.55))):mix(.30,-Math.PI/2,a);p.position.y=.38;p.scale.y=Math.max(.001,y-.05-.38)};
 const move={hood:(o,u)=>{o.rotation.z=-1.02*ease(u)},r2:foldSeat,r3:foldSeat,fd:(o,u)=>{o.rotation.y=-1.12*ease(u)},rd:(o,u)=>{const a=ease(Math.min(1,u/.28)),b=ease(Math.max(0,(u-.16)/.84));o.position.set(.86*b,0,.115*a)},gate:(o,u)=>{o.rotation.z=1.30*ease(u)},sun:(o,u)=>{o.position.set(.625*ease(Math.max(0,(u-.22)/.78)),.036*ease(Math.min(1,u/.3)),0)}};
 const lids=[],panos=[];
 const build=mirrored=>{const root=new T.Group();
@@ -88,7 +93,7 @@ const build=mirrored=>{const root=new T.Group();
  part('gate','',root);part('hood','',root);root.add(fill(['one','ev']));{const W=fill(['panobar']);panos.push(W);root.add(W)}
  for(const x of[0,2.85])for(const s of[1,-1]){const w=fill(['wheel']);w.position.set(x,.385,s*.80);if(s<0)w.rotation.y=Math.PI;w.rotateZ(.2);root.add(w)}
  // Folding rows: the backrest tips forward, then seat and backrest drop until the back lies level with the load floor
- for(const[k,S]of Object.entries(ROWS))S.z.forEach((z,n)=>{const o=new T.Group(),c=fill([k+'c']),b=fill([k+'b']),h=fill([k+'h']),p=fill([k+'p']),m=fill([k+'a']);m.position.y=.235;b.add(h,m);o.add(c,b,p);o.position.set(S.x,0,z);const id=k+n;o.traverse(x=>x.userData.part=id);root.add(o);parts.push({k,id,o:{S,c,b,h,p,m}})});
+ for(const[k,S]of Object.entries(ROWS))S.z.forEach((z,n)=>{const o=new T.Group(),c=fill([k+'c']),b=fill([k+'b']),h=fill([k+'h']),p=fill([k+'p']),m=fill([k+'a']);m.position.set(S.flap?.072:0,S.flap?.541:.235,0);b.add(h,m);o.add(c,b,p);o.position.set(S.x,0,z);const id=k+n;o.traverse(x=>x.userData.part=id);root.add(o);parts.push({k,id,o:{S,c,b,h,p,m}})});
  root.position.x=-1.48;return root};
 const car=build(false),refl=build(true);refl.scale.y=-1;scene.add(car,refl);
 const plate=(txt,x,y,ry)=>{const k=document.createElement('canvas');k.width=1024;k.height=220;const c=k.getContext('2d');c.fillStyle='#f4f5f3';c.fillRect(0,0,1024,220);c.strokeStyle='#22282b';c.lineWidth=5;c.strokeRect(12,12,1000,196);c.fillStyle='#14181a';c.font='600 118px "IBM Plex Sans KR",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,512,116);const m=new T.CanvasTexture(k);m.colorSpace=T.SRGBColorSpace;m.anisotropy=8;const p=new T.Mesh(new T.PlaneGeometry(.52,.112),P({map:m,roughness:.4}));p.position.set(x,y,0);p.rotation.y=ry;return p};
@@ -112,22 +117,25 @@ const key=new T.DirectionalLight(0xffffff,.9);key.position.set(-3,8,4);key.castS
 
 const cam=new T.PerspectiveCamera(24,1,.5,90),ctl=new OrbitControls(cam,canvas);
 ctl.target.set(0,.80,0);ctl.enableDamping=true;ctl.dampingFactor=.07;ctl.enablePan=false;ctl.maxPolarAngle=1.545;ctl.minDistance=1.8;ctl.maxDistance=26;ctl.rotateSpeed=.75;
-const D=Math.PI/180,V={three:['앞 대각',-140,79,4.5],close:['근접',-90,80,1.95],front:['전면',-90,87,2.35],side:['측면',180,87,5.2],rear:['후면',90,87,2.35],back:['뒤 대각',38,77,4.5],top:['평면',180,.6,5.7],cargo:['짐칸',90,80,1.9,.80],roof:['지붕',-140,50,4.9,1.75],nose:['프렁크',-90,57,2.0,.86]};
+const D=Math.PI/180,V={three:['앞 대각',-140,79,4.5],close:['근접',-90,80,1.95],front:['전면',-90,87,2.35],side:['측면',180,87,5.2],rear:['후면',90,87,2.35],back:['뒤 대각',38,77,4.5],top:['평면',180,.6,5.7],cargo:['짐칸',90,80,1.9,.80],roof:['지붕',-140,50,4.9,1.75],cab:['실내',90,70,1,1],nose:['프렁크',-90,57,2.0,.86]};
 // azimuth is measured from +z; the car's nose points to -x
-const az={three:-52,close:-60,front:-90,side:0,rear:90,back:52,top:0,cargo:76,roof:-38,nose:-58};
+const az={three:-52,close:-60,front:-90,side:0,rear:90,back:52,top:0,cargo:76,roof:-38,nose:-58,cab:84};
 let cur='three',fly=null;
-const TG={close:[-1.75,.60,-.12],cargo:[1.15,.92,0],nose:[-1.80,.92,0]},tgt=k=>new T.Vector3(...(TG[k]||[0,.80,0]));
-const dist=(w,v=.62)=>{const t=Math.tan(cam.fov*D/2);return w<2.1?Math.max(w/2/(t*cam.aspect),v/t)+.3:Math.max(w/2/(t*cam.aspect),Math.max(1.25,v)/t)+1.0};
+const TG={close:[-1.75,.60,-.12],cargo:[1.15,.92,0],nose:[-1.80,.92,0],cab:[-1.08,.93,0]},tgt=k=>{const v=new T.Vector3(...(TG[k]||[0,.80,0]));if(k==='cab'&&cam.aspect<1)v.z=.20;return v};
+const dist=(w,v=.62)=>{if(cur==='cab')return .84;const t=Math.tan(cam.fov*D/2);return w<2.1?Math.max(w/2/(t*cam.aspect),v/t)+.3:Math.max(w/2/(t*cam.aspect),Math.max(1.25,v)/t)+1.0};
 const place=k=>{const s=new T.Spherical(dist(V[k][3],V[k][4]),V[k][2]*D,az[k]*D);return s};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const set=s=>{cam.position.setFromSpherical(s).add(ctl.target);cam.lookAt(ctl.target)};
-const go=(k,now)=>{cur=k;const b=place(k);if(now||calm){fly=null;ctl.target.copy(tgt(k));set(b)}else{const g0=ctl.target.clone(),g1=tgt(k),a=new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));let d=b.theta-a.theta;d=Math.atan2(Math.sin(d),Math.cos(d));fly={a,b,d,g0,g1,t:performance.now()}}mark()};
-const views=document.getElementById('views');views.innerHTML=Object.entries(V).filter(([k])=>k!=='roof'&&k!=='nose').map(([k,v])=>`<button id="v-${k}" data-k="${k}">${v[0]}</button>`).join('');
+const go=(k,now)=>{cur=k;{const i=k==='cab';if(i||cam.fov!==24)now=true;cam.fov=i?(cam.aspect<1?86:68):24;cam.near=i?.05:.5;ctl.minDistance=i?.5:1.8;ctl.maxDistance=i?1.45:26;cam.updateProjectionMatrix()}const b=place(k);if(now||calm){fly=null;ctl.target.copy(tgt(k));set(b)}else{const g0=ctl.target.clone(),g1=tgt(k),a=new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));let d=b.theta-a.theta;d=Math.atan2(Math.sin(d),Math.cos(d));fly={a,b,d,g0,g1,t:performance.now()}}mark()};
+const views=document.getElementById('views');views.innerHTML=['three','cab','close','front','side','rear','back','top','cargo'].map(k=>[k,V[k]]).map(([k,v])=>`<button id="v-${k}" data-k="${k}">${v[0]}</button>`).join('');
 const mark=()=>views.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));
+const rows=[...document.querySelectorAll('.set')],more=()=>rows.forEach(r=>r.classList.toggle('more',r.scrollWidth-r.clientWidth-r.scrollLeft>6));
+rows.forEach(r=>r.addEventListener('scroll',more,{passive:true}));addEventListener('resize',more);
+document.getElementById('bar').addEventListener('click',e=>{const b=e.target.closest('button'),r=b&&b.parentElement;if(r&&r.scrollWidth>r.clientWidth)r.scrollTo({left:b.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'})});
 views.onclick=e=>{const k=e.target.dataset.k;if(k)go(k)};
 ctl.addEventListener('start',()=>{fly=null;cur='';mark()});
 const C=[['흰색',0xe9ebeb,0,'#f4f5f4'],['은색',0xa9aeb1,.75,'#a9aeb1'],['검정',0x0b0c0e,.1,'#0b0c0e'],['남색',0x0d2344,.45,'#17345f'],['빨강',0x8e0f12,.25,'#a3171a']];
-const colors=document.getElementById('colors');colors.innerHTML=C.map((c,i)=>`<button class="sw" id="c-${i}" data-i="${i}" aria-label="${c[0]}" aria-pressed="${!i}"><i style="background:${c[3]}"></i></button>`).join('');
+more();document.fonts?.ready.then(more);const colors=document.getElementById('colors');colors.innerHTML=C.map((c,i)=>`<button class="sw" id="c-${i}" data-i="${i}" aria-label="${c[0]}" aria-pressed="${!i}"><i style="background:${c[3]}"></i></button>`).join('');
 colors.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=C[b.dataset.i];mats.paint.color.set(c[1]);mats.paint.metalness=c[2];colors.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));};
 const openBox=document.getElementById('open'),seatBox=document.getElementById('seats'),sync=()=>document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',Object.keys(goal).some(k=>k.startsWith(b.dataset.o)&&goal[k])));
 seatBox.onclick=openBox.onclick=e=>{const k=e.target.dataset.o;if(!k)return;const v=e.target.getAttribute('aria-pressed')==='true'?0:1;for(const i in goal)if(i.startsWith(k))goal[i]=v;if(k[1]==='2'||k[1]==='3'){goal.gate=1;if(cur!=='cargo')go('cargo')}if(k==='hood'&&v&&cur!=='nose')go('nose');if(k==='sun'&&v){fit(true);if(cur!=='roof')go('roof')}sync()};
@@ -138,7 +146,7 @@ let last=performance.now();const swing=()=>{const n=performance.now(),dt=Math.mi
 const lamp=document.getElementById('lamp');lamp.onclick=()=>{const on=lamp.getAttribute('aria-pressed')!=='true';lamp.setAttribute('aria-pressed',on);for(const[m,v]of lit)m.emissiveIntensity=on?v:0};
 const pano=document.getElementById('pano'),fit=on=>{pano.setAttribute('aria-pressed',on);lids.forEach(o=>o.visible=!on);panos.forEach(o=>o.visible=on);if(!on){goal.sun=amount.sun=0;sync()}};pano.onclick=()=>{fit(pano.getAttribute('aria-pressed')!=='true');if(cur!=='roof')go('roof')};
 // X-ray: fade the body so the battery under the floor can be seen
-const ghost=['paint','gloss','trim','cloth','tub','card','carpet','liner','dash','gap','house'].map(k=>{const m=mats[k];return[m,{transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite}]}),evb=document.getElementById('ev');
+const ghost=['paint','gloss','trim','cloth','soft','wood','tub','card','carpet','liner','dash','gap','house'].map(k=>{const m=mats[k];return[m,{transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite}]}),evb=document.getElementById('ev');
 evb.onclick=()=>{const on=evb.getAttribute('aria-pressed')!=='true';evb.setAttribute('aria-pressed',on);for(const[m,o]of ghost){Object.assign(m,on?{transparent:true,opacity:.13,depthWrite:false}:o);m.needsUpdate=true}car.traverse(x=>{if(x.isMesh&&ghost.some(g=>g[0]===x.material))x.renderOrder=on?3:0});if(on&&cur!=='side')go('side')};
 canvas.onkeydown=e=>{const s=new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target)),k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!k)return;e.preventDefault();fly=null;cur='';mark();s.theta+=k[0];s.phi=Math.min(1.545,Math.max(.01,s.phi+k[1]));set(s)};
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(cur)go(cur,true)};
