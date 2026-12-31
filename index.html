@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Cozy 1 전기 미니밴</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="취미로 디자인한 가상의 6인승 전기 미니밴 Cozy 1. 3D로 돌려보고 문과 트렁크를 열어볼 수 있습니다.">
+<meta name="theme-color" content="#0e1011">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1011'/%3E%3Cpath d='M23 9H9v14h14' fill='none' stroke='%23ff3b2f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--studio:#d5d7db;--ink:#15181a;--dim:#4a5054;--red:#c4160c;--line:#aeb2b8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--studio);color:var(--ink);font:17px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0;padding:0}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,40px);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:20px;line-height:1.35;font-weight:600}
+nav{background:#0e1011;color:#f3f5f5;display:flex;align-items:center;gap:4px 22px;padding:0 max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;min-height:52px;display:flex;align-items:center;font-size:15px}nav a:first-child{font-weight:600;font-size:18px;margin-right:auto;padding-right:16px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#viewer{height:min(84svh,900px);min-height:520px;background:var(--studio)}
+#viewer iframe{display:block;width:100%;height:100%;border:0}
+.band{padding:clamp(44px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.two p{max-width:34em;color:var(--dim)}
+.note{font-size:15px;color:var(--dim);max-width:44em}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:clamp(36px,5vw,64px);border-top:2px solid var(--ink);padding-top:24px}
+.spec dt{font-size:15px;color:var(--dim)}.spec dd{font-size:clamp(23px,2.7vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.dark{background:#0e1011;color:#f3f5f5;--dim:#aeb5b9;--line:#3a4044}
+.feat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 24px;margin-top:40px}
+.feat figure{grid-column:span 2}.feat figure:nth-child(-n+2){grid-column:span 3}
+.feat img,.steps img{border-radius:6px;width:100%}
+.feat h3{margin-top:16px}.feat p{color:var(--dim);font-size:16px;margin-top:4px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px;margin-top:40px}
+.steps h3{margin-top:14px}.steps p{font-size:16px;color:var(--dim);margin-top:4px}
+.steps li:last-child h3{color:var(--red)}
+.white{background:#fff;--line:#d3d6da}
+table{border-collapse:collapse;width:100%;margin-top:32px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+thead th{font-size:20px;font-weight:600;border-bottom:2px solid var(--ink)}thead b{display:block;font-size:clamp(24px,3.4vw,38px);line-height:1.2;letter-spacing:-.02em}
+tbody th{color:var(--dim);width:36%}
+.air img{border-radius:6px;background:#fff;margin-top:36px}
+.big{font-size:clamp(46px,8vw,92px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--red)}
+footer{padding:36px max(5vw,16px) 48px;background:#0e1011;color:#aeb5b9;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:16px}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.feat figure,.feat figure:nth-child(-n+2){grid-column:1/-1}.feat{gap:32px}nav{gap:16px}#viewer{height:80svh}thead th{font-size:17px}}
+@media(max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="페이지 안"><a href="#viewer">Cozy 1</a><a href="#inside">구조</a><a href="#steps">변천사</a><a href="#trim">트림</a><a href="#air">공기저항</a></nav>
+
+<section id="viewer" aria-label="3D 뷰어"><iframe src="cozy1/index.html" title="Cozy 1 3D 뷰어. 끌어서 돌리고 버튼으로 문과 시트를 움직입니다."></iframe></section>
+
+<main>
+<section class="band"><div class="in">
+<div class="two">
+<h1>짧고 낮고 각진 6인승 전기 미니밴</h1>
+<div><p>대형 미니밴은 부담스럽고 SUV의 3열은 좁은 가족을 떠올리며 디자인했습니다. 길이는 4.5m 남짓이지만 지붕을 끝까지 평평하게 뻗어 세 줄에 여섯 명이 앉습니다.</p>
+<p style="margin-top:12px"><a href="cozy1/index.html">3D 뷰어를 전체 화면으로 열기</a></p></div>
+</div>
+<dl class="spec">
+<div><dt>길이</dt><dd>4,535mm</dd></div><div><dt>폭</dt><dd>1,873mm</dd></div><div><dt>높이</dt><dd>1,683mm</dd></div><div><dt>휠베이스</dt><dd>2,850mm</dd></div>
+<div><dt>좌석</dt><dd>2+2+2</dd></div><div><dt>배터리</dt><dd>약 80kWh</dd></div><div><dt>구동</dt><dd>전륜, 모터 1개</dd></div><div><dt>목표 주행거리</dt><dd>430km 안팎</dd></div>
+</dl>
+<p class="note" style="margin-top:28px">Cozy 1은 취미로 만든 가상의 차이고 실제로 판매하지 않습니다. 치수는 3D 모델에서 잰 값이고, 배터리와 주행거리는 가정입니다.</p>
+</div></section>
+
+<section class="band dark" id="inside"><div class="in">
+<h2>열고, 접고, 들여다보기</h2>
+<div class="feat">
+<figure><img src="images/battery.jpg" width="1400" height="800" loading="lazy" alt="차체를 투명하게 만들어 바닥의 초록색 배터리를 보여주는 옆모습"><figcaption><h3>바닥에 깔린 배터리</h3><p>앞뒤 바퀴 사이에 두께 13cm 팩을 넣고, 실내 바닥과 접히는 시트 높이를 거기에 맞췄습니다.</p></figcaption></figure>
+<figure><img src="images/doors.jpg" width="1400" height="800" loading="lazy" alt="앞문과 슬라이딩 도어를 연 옆모습"><figcaption><h3>슬라이딩 도어와 독립 2열</h3><p>좁은 주차장에서도 타고 내리기 편합니다. 2열은 팔걸이가 달린 독립 시트 두 개입니다.</p></figcaption></figure>
+<figure><img src="images/cargo.jpg" width="1400" height="800" loading="lazy" alt="트렁크를 열고 2열과 3열을 접은 짐칸"><figcaption><h3>접으면 이어지는 바닥</h3><p>2열과 3열을 접으면 짐칸 바닥과 높이가 거의 같아집니다.</p></figcaption></figure>
+<figure><img src="images/frunk.jpg" width="1400" height="800" loading="lazy" alt="보닛을 열어 앞쪽 수납함을 보여주는 모습"><figcaption><h3>55L 프렁크</h3><p>물 빠짐 구멍이 있어 젖은 물놀이용품을 넣기 좋습니다.</p></figcaption></figure>
+<figure><img src="images/sunroof.jpg" width="1400" height="800" loading="lazy" alt="선루프를 연 지붕"><figcaption><h3>개폐식 선루프</h3><p>앞 유리가 떠올라 뒤 유리 위로 미끄러집니다.</p></figcaption></figure>
+</div></div></section>
+
+<section class="band" id="steps"><div class="in">
+<h2>열일곱 번 고친 과정</h2>
+<ol class="steps">
+<li><img src="images/step_v3.jpg" width="1400" height="800" loading="lazy" alt="세 번째 버전"><h3>v3, 올드하다</h3><p>네모난 렌즈와 그릴 같은 앞면이 옛날 차처럼 보였습니다.</p></li>
+<li><img src="images/step_v5.jpg" width="1400" height="800" loading="lazy" alt="다섯 번째 버전"><h3>v5, ㄷ자 램프</h3><p>앞면을 비우고 얇은 ㄷ자 램프만 남겼습니다. 검은 기둥 위로 지붕이 떠 보입니다.</p></li>
+<li><img src="images/step_v10.jpg" width="1400" height="800" loading="lazy" alt="열 번째 버전"><h3>v10, 평평한 지붕</h3><p>지붕을 뒤끝까지 평평하게 펴고 앞유리를 키웠습니다. 네 모서리만 둥글렸습니다.</p></li>
+<li><img src="images/step_v17.jpg" width="1400" height="800" loading="lazy" alt="열일곱 번째 버전"><h3>v17, Cozy 1</h3><p>울퉁불퉁하던 펜더를 펴고 배터리와 선루프, 프렁크를 넣었습니다.</p></li>
+</ol></div></section>
+
+<section class="band white" id="trim"><div class="in">
+<h2>트림은 두 가지만</h2>
+<table>
+<thead><tr><th scope="col"><span hidden>항목</span></th><th scope="col">Home<b>4,890만원</b></th><th scope="col">Lounge<b>5,390만원</b></th></tr></thead>
+<tbody>
+<tr><th scope="row">2열 릴랙션 시트</th><td>150만원</td><td>기본</td></tr>
+<tr><th scope="row">전동 도어와 트렁크</th><td>90만원</td><td>기본</td></tr>
+<tr><th scope="row">가죽 시트, 고급 오디오, 3열 열선</th><td>없음</td><td>기본</td></tr>
+<tr><th scope="row">개폐식 선루프</th><td>120만원</td><td>120만원</td></tr>
+<tr><th scope="row">HUD와 빌트인캠</th><td>120만원</td><td>120만원</td></tr>
+<tr><th scope="row">캠핑 팩</th><td>70만원</td><td>70만원</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:20px">세제 혜택 전 가격을 가정한 가상의 가격표입니다. 안전 사양은 두 트림 모두 기본이고, 옵션은 모두 따로 고를 수 있습니다.</p>
+</div></section>
+
+<section class="band air" id="air"><div class="in">
+<div class="two"><div><h2>공기저항도 계산해 봤습니다</h2><p style="margin-top:14px">공개 유체 해석 프로그램 OpenFOAM으로 시속 108km 상황을 계산했습니다. 저항의 절반 이상이 차 뒤에 생기는 소용돌이에서 나옵니다.</p></div>
+<div><div class="big">0.28~0.33</div><p style="margin-top:10px">추정 공기저항계수(Cd)</p></div></div>
+<img src="images/airflow.png" width="1650" height="645" loading="lazy" alt="차 가운데 단면을 지나는 공기 속도 그림. 차 뒤쪽에 느린 소용돌이가 보인다.">
+<p class="note" style="margin-top:20px">계산값은 0.35입니다. 같은 설정이 표준 모형의 저항을 실험값보다 높게 계산해서, 이를 감안해 범위로 적었습니다. v12 형상으로 계산했고 풍동 시험을 한 값이 아닙니다.</p>
+</div></section>
+</main>
+<footer><div class="in">디자인 MJ. 3D 모델과 계산은 Claude와 함께 만들었습니다. 3D 표시에는 <a href="https://threejs.org">three.js</a>(MIT 라이선스)를 씁니다.</div></footer>
+</body></html>
