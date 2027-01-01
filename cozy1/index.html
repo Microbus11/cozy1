@@ -12,6 +12,7 @@ body{margin:0;background:#d5d7db;color:var(--ink);font:16px/1.4 'IBM Plex Sans K
 #stage{position:relative;touch-action:none}
 canvas{display:block;width:100%;height:100%;cursor:grab;outline-offset:-3px}canvas:active{cursor:grabbing}
 h1{z-index:2;position:absolute;left:20px;top:16px;margin:0;font-size:22px;font-weight:600;pointer-events:none}h1 small{display:block;font-size:14px;font-weight:400;margin-top:2px}
+body.in h1{color:#f3f5f5;text-shadow:0 1px 6px #000c}
 [hidden]{display:none!important}
 #msg{position:absolute;inset:auto 0 18px;z-index:2;pointer-events:none;padding:24px;text-align:center}
 #bar{background:#0e1011;color:#f3f5f5;padding:12px 16px max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;align-items:center}
@@ -38,7 +39,7 @@ msg.textContent='3D 모델을 불러오는 중';
 try{
 const T=await import('three');
 const {OrbitControls}=await import('./OrbitControls.js');
-const data=(await import('./car-data.js?v=31')).default;
+const data=(await import('./car-data.js?v=32')).default;
 const canvas=document.getElementById('c'),stage=document.getElementById('stage');
 const R=new T.WebGLRenderer({canvas,antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.76;
@@ -58,7 +59,7 @@ const mats={
  tub:P({color:0x6f7578,roughness:.75,envMapIntensity:.7,side:T.DoubleSide}),pack:P({color:0x1f8f74,roughness:.5,metalness:.1}),packr:P({color:0xb4bcbf,roughness:.4,metalness:.5}),
  sky:P({color:0x07090a,roughness:.04,transparent:true,opacity:.62,envMapIntensity:.22,specularIntensity:.5,depthWrite:false,side:T.DoubleSide}),
  tint:P({color:0x050607,roughness:.05,transparent:true,opacity:.80,depthWrite:false,side:T.DoubleSide}),gloss:P({color:0x050607,roughness:.30,clearcoat:.22,clearcoatRoughness:.12}),
- cloth:P({color:0xb9b6ae,roughness:.95,envMapIntensity:.55,side:T.DoubleSide}),soft:P({color:0x9c9488,roughness:.9,envMapIntensity:.55,side:T.DoubleSide}),wood:P({color:0x7d6248,roughness:.55,envMapIntensity:.6}),card:P({color:0x5d6063,roughness:.8,envMapIntensity:.6,side:T.DoubleSide}),carpet:P({color:0x26282a,roughness:1,envMapIntensity:.6}),dash:P({color:0x222527,roughness:.65,envMapIntensity:.7}),seat:P({color:0x857a6b,roughness:.46,envMapIntensity:.95,clearcoat:.18,clearcoatRoughness:.5}),seat2:P({color:0xb5a894,roughness:.44,envMapIntensity:.95,clearcoat:.18,clearcoatRoughness:.5}),seam:P({color:0x54493c,roughness:.8,envMapIntensity:.5,side:T.DoubleSide}),stitch:P({color:0xe9e0d0,roughness:.8,side:T.DoubleSide}),screen:P({color:0x040506,roughness:.1}),ui:P({color:0x0c1a22,emissive:0x2c6f8f,emissiveIntensity:.22,roughness:.25}),alu:P({color:0xc4c9cb,roughness:.35,metalness:.7}),
+ cloth:P({color:0x4b4947,roughness:.95,envMapIntensity:.55,side:T.DoubleSide}),soft:P({color:0x3f332b,roughness:.9,envMapIntensity:.55,side:T.DoubleSide}),wood:P({color:0x5e412c,roughness:.55,envMapIntensity:.6}),card:P({color:0x3d3f41,roughness:.8,envMapIntensity:.6,side:T.DoubleSide}),carpet:P({color:0x1f2123,roughness:1,envMapIntensity:.6}),dash:P({color:0x222527,roughness:.65,envMapIntensity:.7}),seat:P({color:0x261b15,roughness:.42,envMapIntensity:.95,clearcoat:.18,clearcoatRoughness:.5}),seat2:P({color:0x35261d,roughness:.42,envMapIntensity:.95,clearcoat:.18,clearcoatRoughness:.5}),seam:P({color:0x120c08,roughness:.8,envMapIntensity:.5,side:T.DoubleSide}),stitch:P({color:0xa08462,roughness:.8,side:T.DoubleSide}),screen:P({color:0x040506,roughness:.1}),ui:P({color:0x0c1a22,emissive:0x2c6f8f,emissiveIntensity:.22,roughness:.25}),alu:P({color:0xc4c9cb,roughness:.35,metalness:.7}),
  cover:P({color:0xdfe8ec,roughness:.02,transparent:true,opacity:.07,depthWrite:false}),house:P({color:0x15181a,roughness:.42,metalness:.55,side:T.DoubleSide}),fin:P({color:0x2a2e31,roughness:.35,metalness:.7}),chromed:P({color:0x8c9599,roughness:.16,metalness:1,side:T.DoubleSide}),guide:P({color:0xc9d6dc,emissive:0xdcecf8,emissiveIntensity:.28,roughness:.2}),dome:P({color:0xeaf3f8,roughness:0,transparent:true,opacity:.22,depthWrite:false}),amber:P({color:0x7a3a08,roughness:.2,clearcoat:1}),amber2:P({color:0xc56a1c,roughness:.2,clearcoat:1}),
  lens:P({color:0x050607,roughness:.12,clearcoat:1,clearcoatRoughness:.02}),
  trim:P({side:T.DoubleSide,color:0x0d0f10,roughness:.45}),liner:P({side:T.DoubleSide,color:0x050606,roughness:.95,envMapIntensity:.25}),gap:P({color:0x0a0b0c,roughness:.9,envMapIntensity:.25}),
@@ -126,7 +127,7 @@ const dist=(w,v=.62)=>{if(cur==='cab')return .84;const t=Math.tan(cam.fov*D/2);r
 const place=k=>{const s=new T.Spherical(dist(V[k][3],V[k][4]),V[k][2]*D,az[k]*D);return s};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const set=s=>{cam.position.setFromSpherical(s).add(ctl.target);cam.lookAt(ctl.target)};
-const go=(k,now)=>{cur=k;{const i=k==='cab';if(i||cam.fov!==24)now=true;cam.fov=i?(cam.aspect<1?86:68):24;cam.near=i?.05:.5;ctl.minDistance=i?.5:1.8;ctl.maxDistance=i?1.45:26;cam.updateProjectionMatrix()}const b=place(k);if(now||calm){fly=null;ctl.target.copy(tgt(k));set(b)}else{const g0=ctl.target.clone(),g1=tgt(k),a=new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));let d=b.theta-a.theta;d=Math.atan2(Math.sin(d),Math.cos(d));fly={a,b,d,g0,g1,t:performance.now()}}mark()};
+const go=(k,now)=>{cur=k;{const i=k==='cab';if(i||cam.fov!==24)now=true;cam.fov=i?(cam.aspect<1?86:68):24;cam.near=i?.05:.5;ctl.minDistance=i?.5:1.8;ctl.maxDistance=i?1.45:26;cam.updateProjectionMatrix();document.body.classList.toggle('in',i)}const b=place(k);if(now||calm){fly=null;ctl.target.copy(tgt(k));set(b)}else{const g0=ctl.target.clone(),g1=tgt(k),a=new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));let d=b.theta-a.theta;d=Math.atan2(Math.sin(d),Math.cos(d));fly={a,b,d,g0,g1,t:performance.now()}}mark()};
 const views=document.getElementById('views');views.innerHTML=['three','cab','close','front','side','rear','back','top','cargo'].map(k=>[k,V[k]]).map(([k,v])=>`<button id="v-${k}" data-k="${k}">${v[0]}</button>`).join('');
 const mark=()=>views.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));
 const rows=[...document.querySelectorAll('.set')],more=()=>rows.forEach(r=>r.classList.toggle('more',r.scrollWidth-r.clientWidth-r.scrollLeft>6));
